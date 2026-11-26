@@ -1,0 +1,33 @@
+services:
+  PostgresDB:
+    image: postgres:18
+    container_name: PostgresDB
+    volumes:
+      - pgdata:/var/lib/postgresql
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DATABASE}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  Metric-app:
+    image: golang:1.24.4
+    container_name: Metric-App
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - gomod:/go/pkg/mod
+    env_file: .env
+    command: sh -c "go mod tidy && go run ."
+    ports:
+      - "${APP_PORT}:5000"
+    depends_on:
+      PostgresDB:
+        condition: service_healthy
+
+
+volumes:
+  pgdata:
+  gomod:
+
