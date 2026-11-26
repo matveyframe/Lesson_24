@@ -36,6 +36,20 @@ volumes:
 
 ```
 
+ENV_FILE:
+ ```
+PG_HOST:PostgresDB
+PG_DATABASE:goapp
+PG_USER:goappuser
+PG_PASSWORD:"qwer/.,m"
+
+POSTGRES_DB=goapp
+POSTGRES_USER=goappuser
+POSTGRES_PASSWORD='qwer/.,m'
+
+APP_PORT:5000
+```
+
 ![](https://github.com/matveyframe/Lesson_24/blob/main/task1_result.PNG "Logo Title Text 1")
 
 
@@ -74,6 +88,16 @@ services:
 volumes:
   mongo_data: {}
 
+```
+
+ENV_FILE:
+ ```
+MONGO_DATABASE=autoshop
+MONGO_PORT=27017
+MONGO_URI=mongodb://mongo:27017/autoshop
+
+
+APP_PORT=5000
 ```
 
 ![](https://github.com/matveyframe/Lesson_24/blob/main/task2_result.PNG "Logo Title Text 1")
@@ -118,7 +142,6 @@ services:
       - pay_app
 
 ```
-
 
 ![](https://github.com/matveyframe/Lesson_24/blob/main/task3_result.PNG "Logo Title Text 1")
 
